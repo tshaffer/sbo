@@ -30,6 +30,8 @@ const CheckingAccountTransactionsTable: React.FC = () => {
       columnHeaders={['', 'Date', 'Amount', '', '', 'Description', 'Category', 'Comment', '']}
       columnKeys={['', 'transactionDate', 'amount', '', '', 'userDescription', 'categorizedTransactionName', 'comment', '']}
       tableContainerClassName="checking-account-statement-grid-table-container"
+      selectedTransactionIds={new Set()}
+      setSelectedTransactionIds={() => {}}
     />
   );
 };

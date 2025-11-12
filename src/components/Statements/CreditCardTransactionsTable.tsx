@@ -14,7 +14,7 @@ const CreditCardTransactionsTable: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const dispatch = useDispatch();
 
-  const [selectedTransactionIds, setSelectedTransactionId] = React.useState<Set<string>>(new Set());
+  const [selectedTransactionIds, setSelectedTransactionIds] = React.useState<Set<string>>(new Set());
   const [showOverrideTransactionCategoriesDialog, setShowOverrideTransactionCategoriesDialog] = React.useState(false);
 
   const statement: Statement = useTypedSelector(state => getCreditCardStatementById(state, id!))!;
@@ -22,7 +22,7 @@ const CreditCardTransactionsTable: React.FC = () => {
   const transactions: CreditCardTransactionRowInStatementTableProperties[] = useTypedSelector(state => getCreditCardTransactionRowInStatementTableProperties(state, id!));
 
   const handleOverrideTransactionCategories = (selectedTransactionIds: Set<string>) => {
-    setSelectedTransactionId(selectedTransactionIds);
+    setSelectedTransactionIds(selectedTransactionIds);
     setShowOverrideTransactionCategoriesDialog(true);
   };
 
@@ -31,6 +31,7 @@ const CreditCardTransactionsTable: React.FC = () => {
       categoryId,
       Array.from(selectedTransactionIds),
     ));
+    setSelectedTransactionIds(new Set());
   };
 
   const handleCloseOverrideTransactionCategoriesDialog = () => {
@@ -63,6 +64,8 @@ const CreditCardTransactionsTable: React.FC = () => {
         columnHeaders={['', 'Date', 'Amount', '', '', 'Description', 'Category', 'Source', 'Comment', '']}
         columnKeys={['', 'transactionDate', 'amount', '', '', 'userDescription', 'categorizedTransactionName', '', 'comment', '']}
         tableContainerClassName="credit-card-statement-grid-table-container"
+        selectedTransactionIds={selectedTransactionIds}
+        setSelectedTransactionIds={setSelectedTransactionIds}
       />
     </React.Fragment>
   );

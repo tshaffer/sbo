@@ -20,6 +20,8 @@ interface TransactionsTableProps<T> {
   columnHeaders: string[];
   columnKeys: string[];
   tableContainerClassName: string;
+  selectedTransactionIds: Set<string>;
+  setSelectedTransactionIds: (selectedTransactionIds: Set<string>) => void;
 }
 
 const TransactionsTable = <T extends Statement,>({
@@ -35,13 +37,14 @@ const TransactionsTable = <T extends Statement,>({
   columnHeaders,
   columnKeys,
   tableContainerClassName,
+  selectedTransactionIds,
+  setSelectedTransactionIds,
 }: TransactionsTableProps<T>) => {
 
   const location = useLocation();
   const navigate = useNavigate();
   const [sortColumn, setSortColumn] = useState<string>(columnKeys[1]);
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
-  const [selectedTransactionIds, setSelectedTransactionIds] = useState<Set<string>>(new Set());
 
   const transactionId = new URLSearchParams(location.search).get('transactionId');
   console.log('TransactionsTable');
